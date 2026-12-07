@@ -1,0 +1,54 @@
+### 1. Get all orders
+GET http://localhost:3000/api/orders
+
+### 2. Get pending orders
+GET http://localhost:3000/api/orders/pending
+
+### 3. Filter by status
+GET http://localhost:3000/api/orders?status=PENDING
+
+### 4. Filter by area
+GET http://localhost:3000/api/orders?area=Bole
+
+### 5. Pagination - first five
+GET http://localhost:3000/api/orders?limit=5
+
+### 6. Pagination - next five
+GET http://localhost:3000/api/orders?limit=5&offset=5
+
+### 7. Sort by customer
+GET http://localhost:3000/api/orders?sort=customer
+
+### 8. Sort by total
+GET http://localhost:3000/api/orders?sort=totalSantim
+
+### 9. Invalid limit - must return 400
+GET http://localhost:3000/api/orders?limit=999
+
+### 10. Restaurant orders
+GET http://localhost:3000/api/restaurants/1/orders
+
+### 11. Restaurant does not exist - must return 404
+GET http://localhost:3000/api/restaurants/99/orders
+
+### 12. Update order status
+PATCH http://localhost:3000/api/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "PREPARING"
+}
+
+### 13. Invalid status - must return 400
+PATCH http://localhost:3000/api/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "UNKNOWN"
+}
+
+### 14. Delete order - must return 204
+DELETE http://localhost:3000/api/orders/1
+
+### 15. Check deleted order - must return 404
+GET http://localhost:3000/api/orders/1
