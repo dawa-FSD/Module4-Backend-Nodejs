@@ -1,0 +1,37 @@
+### GET ALL ORDERS
+GET http://localhost:3000/api/orders
+
+### GET ORDER BY ID
+GET http://localhost:3000/api/orders/1
+
+### CREATE ORDER
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "customer": "Abebe Kebede",
+  "area": "Bole",
+  "totalSantim": 45000,
+  "telebirrPhone": "0912345678"
+}
+
+### INVALID ORDER
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "customer": "Abebe",
+  "area": "Bole",
+  "totalSantim": -5
+}
+
+### EXTRA FIELD TEST
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+  "customer": "Dawit",
+  "area": "Bole",
+  "totalSantim": 45000,
+  "password": "123456"
+}
