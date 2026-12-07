@@ -1,0 +1,7 @@
+﻿export interface AuthUser {
+  id: number;
+  email: string;
+  role: string;
+  permissions: string[];
+  restaurantId?: number;
+}
