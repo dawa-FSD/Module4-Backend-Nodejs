@@ -1,64 +1,59 @@
-# Addis Eats API — Day 60
+# Day 61 — Authentication with JWT (NestJS)
 
-This is a clean-room teaching implementation based on the Day 60 class-exercise requirements. It includes three resources and twelve documented routes. Since the Day 55–59 source project was not supplied, the route details and in-memory sample data here are an implementation scaffold, not a claim that these are the exact earlier-day routes.
+A complete teaching implementation of the Day 61 class exercise:
+- Register and login with Argon2id password hashing
+- Access JWT (15 minutes) and refresh JWT (7 days)
+- Refresh-token hash storage and rotation
+- Global JWT guard with `@Public()` exception
+- Public restaurant/dish endpoints and protected order endpoints
+- Swagger Bearer authentication
 
-## Setup
+## Requirements
+- Node.js 20+
+- A NestJS project (NestJS 11 recommended)
 
-```powershell
-npm install
-Copy-Item .env.example .env
+## Install packages
+```bash
+npm install @nestjs/config @nestjs/jwt @nestjs/passport passport passport-jwt argon2 class-validator class-transformer
+npm install @nestjs/swagger
+npm install -D @types/passport-jwt
+```
+
+## Environment
+Copy `.env.example` to `.env`. Replace both values with long random secrets.
+Never commit `.env`.
+
+## Run
+```bash
 npm run start:dev
 ```
 
-API base: `http://localhost:3000/api/v1`
+Base URL: `http://localhost:3000/api/v1`
 
-Swagger: `http://localhost:3000/docs` (not served in production)
-
-API key header: `x-api-key: addis-eats-secret-key-2026`
-
-## Twelve routes
-
-| Method | Route | Purpose |
-|---|---|---|
-| GET | /api/v1/restaurants | List restaurants |
-| GET | /api/v1/restaurants/:id | Get restaurant |
-| POST | /api/v1/restaurants | Create restaurant |
-| PATCH | /api/v1/restaurants/:id | Update restaurant |
-| GET | /api/v1/dishes | List dishes |
-| GET | /api/v1/dishes/:id | Get dish |
-| POST | /api/v1/dishes | Create dish |
-| PATCH | /api/v1/dishes/:id | Update dish |
-| GET | /api/v1/orders | List orders |
-| GET | /api/v1/orders/:id | Get order |
-| POST | /api/v1/orders | Place order |
-| PATCH | /api/v1/orders/:id/status | Update order status |
-
-All data is in memory and resets when the server restarts. Replace the stores with the Day 55–59 store/repository if your instructor expects persistence.
-
-## Export OpenAPI
-
-Stop the dev server, then run:
-
-```powershell
-$env:EXPORT_OPENAPI="1"
-$env:NODE_ENV="development"
-npm run start:dev
+## Test flow
+1. `POST /api/v1/auth/register`
+```json
+{"email":"student@example.com","password":"StrongPass123!"}
 ```
+2. `POST /api/v1/auth/login` with the same credentials.
+3. Copy `accessToken`.
+4. Call `GET /api/v1/auth/me` with header:
+   `Authorization: Bearer YOUR_ACCESS_TOKEN`
+5. Call `POST /api/v1/auth/refresh` with header:
+   `Authorization: Bearer YOUR_REFRESH_TOKEN`
+6. Use the new access and refresh tokens. The previous refresh token is invalid after rotation.
+7. `GET /api/v1/restaurants` works without a token.
+8. `GET /api/v1/orders` returns 401 without an access token.
 
-The application writes `openapi.json` at startup. Stop the process after the file appears, then commit it.
+## Demo seed accounts
+The in-memory user store is empty at startup. Register an account to test.
+The first registered account receives the `customer` role. For a local authorization demo only,
+you can change that account's role in `src/users/users.service.ts` to `staff`.
+This is an in-memory teaching repository, not persistent production storage.
 
-## Test
-
-```powershell
-curl.exe -i http://localhost:3000/api/v1/restaurants -H "x-api-key: addis-eats-secret-key-2026"
-curl.exe -i http://localhost:3000/api/v1/dishes -H "x-api-key: addis-eats-secret-key-2026"
-curl.exe -i -X POST http://localhost:3000/api/v1/orders -H "Content-Type: application/json" -H "x-api-key: addis-eats-secret-key-2026" -d "{\"customer\":\"Abebe Kebede\",\"area\":\"BOLE\",\"phone\":\"0912345678\",\"lines\":[{\"dishId\":1,\"quantity\":2}]}"
-```
-
-## Day 60 logging checks
-
-- Set `LOG_LEVEL=info`, `debug`, `warn` or `error` in `.env`.
-- Development uses `pino-pretty`; production emits JSON to stdout.
-- `genReqId` uses incoming `x-request-id` or generates a UUID.
-- Redaction covers authorization, x-api-key and phone fields in request bodies / structured fields.
-- Services use `PinoLogger`; request context is supplied by `nestjs-pino` request context. Do not log whole DTOs or request bodies.
+## Important
+- This is a class exercise implementation. Use HTTPS in deployment.
+- Do not put secrets, passwords, password hashes, or tokens in logs or Git.
+- The refresh token is sent only to `/auth/refresh`; keep it in a Secure, HttpOnly cookie
+  in a real browser application. This sample accepts it as a Bearer token to make API testing
+  straightforward.
