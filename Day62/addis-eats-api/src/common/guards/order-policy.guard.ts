@@ -49,6 +49,17 @@ export class OrderPolicyGuard implements CanActivate {
     const allowed = this.policy.can(user, action, order);
 
     if (!allowed) {
+      const isCustomer = user.roles.includes('customer');
+      const isNotOwner = order.customerId !== user.id;
+
+      if (
+        isCustomer &&
+        isNotOwner &&
+        (action === 'read' || action === 'cancel')
+      ) {
+        throw new NotFoundException(`Order ${orderId} not found`);
+      }
+
       if (action === 'read') {
         throw new NotFoundException(`Order ${orderId} not found`);
       }

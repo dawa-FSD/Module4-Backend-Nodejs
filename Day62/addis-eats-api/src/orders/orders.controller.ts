@@ -6,6 +6,7 @@ import {
   Body,
   UseGuards,
   Req,
+  UnauthorizedException,
 } from '@nestjs/common';
 
 import { OrdersService } from './orders.service';
@@ -30,7 +31,11 @@ export class OrdersController {
 
   // GET all orders belonging to the caller.
   @Get()
-  async findAll(@Req() request: { user: AuthUser }) {
+  async findAll(@Req() request: { user?: AuthUser }) {
+    if (!request.user) {
+      throw new UnauthorizedException('Authentication required');
+    }
+
     return this.orders.findAllForUser(request.user);
   }
 
