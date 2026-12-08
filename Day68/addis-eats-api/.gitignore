@@ -1,0 +1,14 @@
+﻿node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+uploads/
+tmp/
+*.tsbuildinfo
+
+# Generated files
+*.tsbuildinfo
+/tmp/
+/uploads/
