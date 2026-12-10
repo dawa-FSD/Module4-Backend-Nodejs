@@ -1,0 +1,18 @@
+﻿node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+uploads/
+tmp/
+*.tsbuildinfo
+
+# Generated files
+*.tsbuildinfo
+/tmp/
+/uploads/
+
+# Local authentication token files
+.day68-token.cjs
+.day69-token.cjs
