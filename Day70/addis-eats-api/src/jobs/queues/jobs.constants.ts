@@ -1,0 +1,6 @@
+export const NOTIFICATIONS_QUEUE = 'notifications';
+export const SUPPORT_TRIAGE_QUEUE = 'support-triage';
+
+export const NOTIFICATIONS_QUEUE_TOKEN = 'NOTIFICATIONS_QUEUE';
+export const SUPPORT_TRIAGE_QUEUE_TOKEN = 'SUPPORT_TRIAGE_QUEUE';
+export const REDIS_CONNECTION = 'REDIS_CONNECTION';
