@@ -1,0 +1,19 @@
+﻿node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+uploads/
+tmp/
+*.tsbuildinfo
+
+# Generated files
+newman-report.html
+openapi.json
+
+# Local authentication tokens
+.day*-token.cjs
+
+# Test uploads
+test-images/

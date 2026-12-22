@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addis Eats - Live Order Tracking</title>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/live.js" defer></script>
+</head>
+<body>
+  <h1>Addis Eats — Live Order Tracking</h1>
+  <label>JWT Access Token</label>
+  <input id="token" type="password" placeholder="Paste access token">
+  <label>Order ID</label>
+  <input id="orderId" type="number" min="1" placeholder="Order ID">
+  <button id="connect">Connect</button>
+  <button id="watch">Watch Order</button>
+  <h3>Connection and Updates</h3>
+  <pre id="log">Not connected.</pre>
+</body>
+</html>
