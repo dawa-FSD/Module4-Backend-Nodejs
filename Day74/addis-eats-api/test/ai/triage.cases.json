@@ -1,0 +1,82 @@
+[
+  {
+    "message": "My delivery is late",
+    "expected": { "category": "DELIVERY_FAILURE", "urgency": "HIGH" }
+  },
+  {
+    "message": "My order has not been delivered",
+    "expected": { "category": "DELIVERY_FAILURE", "urgency": "HIGH" }
+  },
+  {
+    "message": "The delivery driver never arrived",
+    "expected": { "category": "DELIVERY_FAILURE", "urgency": "HIGH" }
+  },
+  {
+    "message": "The courier cannot find my address",
+    "expected": { "category": "DELIVERY_FAILURE", "urgency": "HIGH" }
+  },
+  {
+    "message": "My delivery is missing",
+    "expected": { "category": "DELIVERY_FAILURE", "urgency": "HIGH" }
+  },
+  {
+    "message": "The food arrived cold",
+    "expected": { "category": "FOOD_QUALITY", "urgency": "LOW" }
+  },
+  {
+    "message": "The food quality is poor",
+    "expected": { "category": "FOOD_QUALITY", "urgency": "LOW" }
+  },
+  {
+    "message": "My food tastes bad",
+    "expected": { "category": "FOOD_QUALITY", "urgency": "LOW" }
+  },
+  {
+    "message": "The meal was undercooked",
+    "expected": { "category": "FOOD_QUALITY", "urgency": "LOW" }
+  },
+  {
+    "message": "There is a foreign object in my food",
+    "expected": { "category": "FOOD_QUALITY", "urgency": "HIGH" }
+  },
+  {
+    "message": "My payment failed",
+    "expected": { "category": "PAYMENT", "urgency": "HIGH" }
+  },
+  {
+    "message": "I was charged twice",
+    "expected": { "category": "PAYMENT", "urgency": "HIGH" }
+  },
+  {
+    "message": "I already paid for my order",
+    "expected": { "category": "PAYMENT", "urgency": "HIGH" }
+  },
+  {
+    "message": "My card was declined",
+    "expected": { "category": "PAYMENT", "urgency": "HIGH" }
+  },
+  {
+    "message": "I need help with my payment receipt",
+    "expected": { "category": "PAYMENT", "urgency": "LOW" }
+  },
+  {
+    "message": "I cannot log in to my account",
+    "expected": { "category": "ACCOUNT", "urgency": "LOW" }
+  },
+  {
+    "message": "My account is locked",
+    "expected": { "category": "ACCOUNT", "urgency": "LOW" }
+  },
+  {
+    "message": "I forgot my account password",
+    "expected": { "category": "ACCOUNT", "urgency": "LOW" }
+  },
+  {
+    "message": "What are your restaurant opening hours?",
+    "expected": { "category": "OTHER", "urgency": "LOW" }
+  },
+  {
+    "message": "Can you tell me about your menu?",
+    "expected": { "category": "OTHER", "urgency": "LOW" }
+  }
+]
